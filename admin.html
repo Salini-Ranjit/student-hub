@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="notes.html">Notes</a>
+  <a href="assignments.html">Assignments</a>
+  <a href="notices.html">Notices</a>
+  <a href="events.html">Events</a>
+  <a href="admin.html" id="adminlink" style="display:none">Admin</a>
+  <a href="#" onclick="logout()">Logout</a>
+  <span id="username"></span>
+</div>
+  <div class="container">
+    <h2>Admin Panel</h2>
+    <p>First add a Course, then a Subject. After that you can add notes and assignments. To delete, go to the Notes/Assignments/Notices/Events page.</p>
+
+    <div class="box">
+      <h3>Add Course</h3>
+      <input id="course_name" placeholder="Course name (e.g. BCA)">
+      <button onclick="addCourse()">Add Course</button>
+    </div>
+
+    <div class="box">
+      <h3>Add Subject</h3>
+      <select id="subject_course"></select>
+      <input id="subject_name" placeholder="Subject name (e.g. DBMS)">
+      <input id="subject_sem" type="number" placeholder="Semester (e.g. 3)">
+      <button onclick="addSubject()">Add Subject</button>
+    </div>
+
+    <div class="box">
+      <h3>Add Notice</h3>
+      <input id="notice_title" placeholder="Title">
+      <textarea id="notice_body" placeholder="Notice"></textarea>
+      <button onclick="addNotice()">Post Notice</button>
+    </div>
+
+    <div class="box">
+      <h3>Add Note</h3>
+      <select id="note_subject" class="subjects"></select>
+      <input id="note_title" placeholder="Title">
+      <textarea id="note_desc" placeholder="Description"></textarea>
+      <input id="note_file" placeholder="File link (optional)">
+      <button onclick="addNote()">Add Note</button>
+    </div>
+
+    <div class="box">
+      <h3>Add Assignment</h3>
+      <select id="as_subject" class="subjects"></select>
+      <input id="as_title" placeholder="Title">
+      <textarea id="as_desc" placeholder="Details"></textarea>
+      <input id="as_due" type="date">
+      <button onclick="addAssignment()">Add Assignment</button>
+    </div>
+
+    <div class="box">
+      <h3>Add Event</h3>
+      <input id="ev_title" placeholder="Title">
+      <textarea id="ev_desc" placeholder="Description"></textarea>
+      <input id="ev_date" type="date">
+      <input id="ev_place" placeholder="Location">
+      <button onclick="addEvent()">Add Event</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function val(id) { return document.getElementById(id).value; }
+
+    // Send data to backend, show message, reload page if success
+    async function send(file, data) {
+      var r = await api('POST', file, data);
+      if (r.ok) { alert('Added successfully!'); location.reload(); }
+      else { alert(r.data.error); }
+    }
+
+    function addCourse()  { send('courses.php', { name: val('course_name') }); }
+    function addSubject() { send('subjects.php', { course_id: val('subject_course'), name: val('subject_name'), semester: val('subject_sem') }); }
+    function addNotice()  { send('notices.php', { title: val('notice_title'), body: val('notice_body') }); }
+    function addNote()    { send('notes.php', { subject_id: val('note_subject'), title: val('note_title'), description: val('note_desc'), file_url: val('note_file') }); }
+    function addAssignment() { send('assignments.php', { subject_id: val('as_subject'), title: val('as_title'), description: val('as_desc'), due_date: val('as_due') }); }
+    function addEvent()   { send('events.php', { title: val('ev_title'), description: val('ev_desc'), event_date: val('ev_date'), location: val('ev_place') }); }
+
+    // Fill the course and subject dropdowns
+    async function load() {
+      if (!await checkLogin(true)) return;
+      var c = await api('GET', 'courses.php');
+      var html = '';
+      for (var i = 0; i < c.data.length; i++) html += '<option value="' + c.data[i].id + '">' + esc(c.data[i].name) + '</option>';
+      document.getElementById('subject_course').innerHTML = html;
+
+      var s = await api('GET', 'subjects.php');
+      html = '';
+      for (var j = 0; j < s.data.length; j++) html += '<option value="' + s.data[j].id + '">' + esc(s.data[j].name) + ' (Sem ' + s.data[j].semester + ')</option>';
+      var boxes = document.getElementsByClassName('subjects');
+      for (var k = 0; k < boxes.length; k++) boxes[k].innerHTML = html;
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="notes.html">Notes</a>
+  <a href="assignments.html">Assignments</a>
+  <a href="notices.html">Notices</a>
+  <a href="events.html">Events</a>
+  <a href="admin.html" id="adminlink" style="display:none">Admin</a>
+  <a href="#" onclick="logout()">Logout</a>
+  <span id="username"></span>
+</div>
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div class="box" id="counts">Loading...</div>
+    <h3>Latest Notices</h3>
+    <div id="notices"></div>
+    <h3>Upcoming Events</h3>
+    <div id="events"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    async function load() {
+      if (!await checkLogin(false)) return;
+      var r = await api('GET', 'dashboard.php');
+      var d = r.data;
+      document.getElementById('counts').innerHTML =
+        'Notes: ' + d.counts.notes + ' | Assignments: ' + d.counts.assignments +
+        ' | Notices: ' + d.counts.notices + ' | Events: ' + d.counts.events;
+
+      var n = '';
+      for (var i = 0; i < d.latest_notices.length; i++) {
+        n += '<div class="box"><h3>' + esc(d.latest_notices[i].title) + '</h3>' + esc(d.latest_notices[i].body) + '</div>';
+      }
+      document.getElementById('notices').innerHTML = n || '<p>No notices.</p>';
+
+      var e = '';
+      for (var j = 0; j < d.upcoming_events.length; j++) {
+        e += '<div class="box"><h3>' + esc(d.upcoming_events[j].title) + '</h3>Date: ' + esc(d.upcoming_events[j].event_date) + '</div>';
+      }
+      document.getElementById('events').innerHTML = e || '<p>No upcoming events.</p>';
+    }
+    load();
+  </script>
+</body>
+</html>

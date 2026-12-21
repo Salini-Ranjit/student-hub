@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Events</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="notes.html">Notes</a>
+  <a href="assignments.html">Assignments</a>
+  <a href="notices.html">Notices</a>
+  <a href="events.html">Events</a>
+  <a href="admin.html" id="adminlink" style="display:none">Admin</a>
+  <a href="#" onclick="logout()">Logout</a>
+  <span id="username"></span>
+</div>
+  <div class="container">
+    <h2>Events</h2>
+    <div id="list">Loading...</div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    async function load() {
+      if (!await checkLogin(false)) return;
+      showList('events.php', 'list', function (item) {
+        return '<h3>' + esc(item.title) + '</h3>' + esc(item.description) + '<br>Date: ' + esc(item.event_date) + ' | Place: ' + esc(item.location);
+      });
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Simple design for Student Hub */
+body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; }
+.navbar { background: #1e3a8a; padding: 12px; }
+.navbar a { color: white; margin-right: 15px; text-decoration: none; }
+.navbar span { color: #fde047; float: right; }
+.container { width: 80%; max-width: 800px; margin: 20px auto; }
+.box { background: white; padding: 15px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+.box h3 { margin: 0 0 5px 0; color: #1e3a8a; }
+input, select, textarea { width: 100%; padding: 8px; margin: 5px 0 12px 0; box-sizing: border-box; }
+button { background: #1e3a8a; color: white; border: none; padding: 9px 18px; cursor: pointer; border-radius: 4px; }
+.delete { background: red; margin-top: 8px; }
+.login-box { width: 340px; margin: 70px auto; background: white; padding: 25px; border: 1px solid #ccc; border-radius: 5px; }
+.msg { color: red; }

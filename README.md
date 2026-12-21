@@ -3,7 +3,7 @@
 A web platform for students to view notes, notices, assignments and events.
 Admins can manage all content.
 
-Semester project (DBMS) - [Salini,pratikshya], [everest]
+Semester project  - [Salini,pratikshya], [everest]
 
 ## Technologies
 - Frontend: HTML, CSS, JavaScript

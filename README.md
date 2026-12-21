@@ -1,32 +1,30 @@
-# Student Hub Backend (PHP + MySQL, XAMPP)
+# Student Hub
 
-## Setup
-1. XAMPP Control Panel ma **Apache** ra **MySQL** Start gara.
-2. This `student_hub` folder lai `C:\xampp\htdocs\` ma rakha.
-3. Browser ma http://localhost/phpmyadmin -> Import -> `database.sql` select gara -> Go.
-4. http://localhost/student_hub/setup_admin.php kholera first admin banau
-   (admin@studenthub.com / admin123). Tespachi `setup_admin.php` delete gara.
-5. VS Code ma folder open gara; Postman/Thunder Client bata test gara.
+A web platform for students to view notes, notices, assignments and events.
+Admins can manage all content.
 
-Base URL: `http://localhost/student_hub/`
-(DB password chha bhane `config.php` ma 'root', '' change gara.)
+Semester project (DBMS) - [Salini,pratikshya], [everest]
 
-## Endpoints  (login pachhi matra; admin = write access)
-| Endpoint | Method | Who |
-|---|---|---|
-| auth.php?action=register | POST {name,email,password,course_id,semester,phone} | public |
-| auth.php?action=login | POST {email,password,role:"student"/"admin"} | public |
-| auth.php?action=logout / me | POST / GET | logged in |
-| dashboard.php | GET | logged in |
-| profile.php | GET, PUT | student |
-| notes.php  (?subject_id=) | GET / POST,PUT,DELETE (?id=) | read: all, write: admin |
-| assignments.php (?subject_id=) | same | same |
-| notices.php | same | same |
-| events.php | same | same |
-| courses.php, subjects.php | same | same |
-| search.php?q=word | GET | logged in |
-| feedback.php | POST {message} student / GET,DELETE admin | |
-| students.php | GET, PUT, DELETE admin | admin |
+## Technologies
+- Frontend: HTML, CSS, JavaScript
+- Backend: PHP
+- Database: MySQL
+- Server: XAMPP
 
-Notes: POST body JSON {"subject_id":1,"title":"DBMS Unit 1","file_url":"https://..."}
-Postman ma login garepachhi cookie (session) automatically save huncha.
+## Features
+- Student: register, login, dashboard, notes, assignments, notices, events
+- Admin: add and delete notes, assignments, notices, events, courses, subjects
+
+## How to run
+1. Install XAMPP and start Apache and MySQL.
+2. Copy this folder to C:\xampp\htdocs\student_hub
+3. Open http://localhost/phpmyadmin and import database.sql
+4. Create the first admin by visiting setup_admin.php once (if included)
+5. Open http://localhost/student_hub/
+
+## Admin login
+Email: admin@studenthub.com
+Password: admin123
+
+## Database tables
+courses, subjects, students, admins, notes, assignments, notices, events, feedback

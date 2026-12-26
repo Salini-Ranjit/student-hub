@@ -2,39 +2,280 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Student Hub - Login</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="login-box">
-    <h2>Student Hub</h2>
-    <p>Login to continue</p>
-    <select id="role">
-      <option value="student">Student</option>
-      <option value="admin">Admin</option>
-    </select>
-    <input type="email" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
-    <button onclick="login()">Login</button>
-    <p class="msg" id="msg"></p>
-    <p>New student? <a href="register.html">Register here</a></p>
-  </div>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Hub</title>
 
-  <script src="script.js"></script>
-  <script>
-    async function login() {
-      var data = {
-        role: document.getElementById('role').value,
-        email: document.getElementById('email').value,
-        password: document.getElementById('password').value
-      };
-      var r = await api('POST', 'auth.php?action=login', data);
-      if (r.ok) {
-        location.href = 'dashboard.html';
-      } else {
-        document.getElementById('msg').textContent = r.data.error;
+  <style>
+    /* ---------- General ---------- */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: gray;
+    }
+
+    /* Keeps the content in the middle of the page */
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Top menu ---------- */
+    .navbar {
+      background: blueviolet;
+      padding: 15px 0;
+    }
+    .navbar .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .navbar .login {
+      float: right;
+      background: white;
+      color: blueviolet;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* ---------- Big violet top section ---------- */
+    .hero {
+      background: blueviolet;
+      color: white;
+      text-align: center;
+      padding: 60px 0 80px 0;
+    }
+    .hero h1 {
+      font-size: 40px;
+      margin: 0 0 15px 0;
+    }
+    .hero p {
+      font-size: 18px;
+      color: blueviolet;
+      margin-bottom: 30px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 5px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn-white {
+      background: white;
+      color: blueviolet;
+    }
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* ---------- Normal sections ---------- */
+    .section {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .light {
+      background: white;
+    }
+    .section h2 {
+      color: blueviolet;
+      font-size: 30px;
+      margin-top: 0;
+    }
+
+    /* Cards (boxes): 2 in each row */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border: 1px solid darkgray;
+      border-radius: 10px;
+      padding: 22px;
+      margin: 10px;
+      width: 45%;              /* 45% + margins = 2 boxes per row */
+      min-height: 150px;       /* makes the boxes look like squares */
+      box-sizing: border-box;
+      text-align: left;
+    }
+    .card .icon {
+      font-size: 32px;
+    }
+    .card h3 {
+      color: darkorchid;
+      margin: 8px 0;
+    }
+    .card p {
+      color: #555;
+      margin: 0;
+    }
+
+    /* Two coloured boxes: students and admin */
+    .box-dark {
+      background: darkorchid;
+      border-color: white;
+    }
+    .box-dark h3, .box-dark p {
+      color: white;
+    }
+    .box-light {
+      background: darkorchid;
+      border-color: white;
+    }
+    .box-light h3 {
+      color: white;
+    }
+    .box-light p {
+      color: white;
+    }
+    .box-dark h3, .box-light h3 {
+      margin-top: 0;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: purple;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* On very small phones, show 1 box per row */
+    @media (max-width: 500px) {
+      .card {
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: 30px;
       }
     }
-  </script>
+  </style>
+</head>
+
+<body>
+
+  <!-- Top menu -->
+  <div class="navbar">
+    <div class="container">
+      <a class="logo" href="index.html">Student Hub</a>
+      <a class="login" href="login.html">Log in</a>
+    </div>
+  </div>
+
+  <!-- Big top section -->
+  <div class="hero">
+    <div class="container">
+      <h1>Your whole college life in one place</h1>
+      <p>Find notes, check notices, track assignments and never miss an event.</p>
+      <a class="btn btn-white" href="register.html">Create student account</a>
+      <a class="btn btn-outline" href="login.html">I already have an account</a>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <div class="container">
+      <h2>Everything a student needs</h2>
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>Notes</h3>
+          <p>Read study materials by subject whenever you need them.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📢</div>
+          <h3>Notices</h3>
+          <p>See college announcements as soon as they are posted.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Assignments</h3>
+          <p>Check every assignment and its due date.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📅</div>
+          <h3>Events</h3>
+          <p>Know what is happening on campus, and when.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🔍</div>
+          <h3>Search</h3>
+          <p>Type a word and find notes, notices and more.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Feedback</h3>
+          <p>Send your feedback straight to the college.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="section light">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Register</h3>
+          <p>Create your account with your name, email and password.</p>
+        </div>
+        <div class="card">
+          <h3>2. Log in</h3>
+          <p>Open your dashboard to see the latest updates.</p>
+        </div>
+        <div class="card">
+          <h3>3. Explore</h3>
+          <p>Browse notes, notices, assignments and events.</p>
+        </div>
+        <div class="card">
+          <h3>4. Stay on track</h3>
+          <p>Use search and never miss a deadline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Students and Admin -->
+  <div class="section">
+    <div class="container">
+      <h2>For students and for the college</h2>
+      <div class="cards">
+
+        <div class="card box-dark">
+          <h3>For students</h3>
+          <p>Read notes, check notices, assignments and events, search everything, and send feedback.</p>
+        </div>
+
+        <div class="card box-light">
+          <h3>For admins</h3>
+          <p>Post notices and events, add or remove notes and assignments, and manage students.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Student Hub - Semester project - Made by [Pratikshya and Salini], [EVEREST]
+  </div>
+
 </body>
 </html>
